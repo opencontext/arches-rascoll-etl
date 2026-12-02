@@ -403,3 +403,105 @@ AND t.resourceinstanceid is null
 GROUP BY n.nodeid, n.name, n.graphid, g.name, t.resourceinstanceid
 ORDER BY g.name, n.name;
 """
+
+RESET_MATERIALS = """
+
+
+DELETE FROM arches_search_numeric WHERE tileid IN (SELECT object_type_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_uuid WHERE tileid IN (SELECT object_type_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_terms WHERE tileid IN (SELECT object_type_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM resource_x_resource WHERE tileid IN (SELECT object_type_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM tiles WHERE tileid IN (SELECT object_type_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_numeric WHERE tileid IN (SELECT mat_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_uuid WHERE tileid IN (SELECT mat_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_terms WHERE tileid IN (SELECT mat_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM resource_x_resource WHERE tileid IN (SELECT mat_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM tiles WHERE tileid IN (SELECT mat_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_numeric WHERE tileid IN (SELECT mix_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_uuid WHERE tileid IN (SELECT mix_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_terms WHERE tileid IN (SELECT mix_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM resource_x_resource WHERE tileid IN (SELECT mix_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM tiles WHERE tileid IN (SELECT mix_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_numeric WHERE tileid IN (SELECT part_base_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_uuid WHERE tileid IN (SELECT part_base_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_terms WHERE tileid IN (SELECT part_base_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM resource_x_resource WHERE tileid IN (SELECT part_base_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM tiles WHERE tileid IN (SELECT part_base_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_numeric WHERE tileid IN (SELECT part_base_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_uuid WHERE tileid IN (SELECT part_base_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_terms WHERE tileid IN (SELECT part_base_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM resource_x_resource WHERE tileid IN (SELECT part_base_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM tiles WHERE tileid IN (SELECT part_base_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_numeric WHERE tileid IN (SELECT gbif_name_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_uuid WHERE tileid IN (SELECT gbif_name_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_terms WHERE tileid IN (SELECT gbif_name_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM resource_x_resource WHERE tileid IN (SELECT gbif_name_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM tiles WHERE tileid IN (SELECT gbif_name_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_numeric WHERE tileid IN (SELECT gbif_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_uuid WHERE tileid IN (SELECT gbif_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_terms WHERE tileid IN (SELECT gbif_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM resource_x_resource WHERE tileid IN (SELECT gbif_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM tiles WHERE tileid IN (SELECT gbif_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_numeric WHERE tileid IN (SELECT mix_state_tech_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_uuid WHERE tileid IN (SELECT mix_state_tech_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_terms WHERE tileid IN (SELECT mix_state_tech_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM resource_x_resource WHERE tileid IN (SELECT mix_state_tech_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM tiles WHERE tileid IN (SELECT mix_state_tech_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_numeric WHERE tileid IN (SELECT part_comp1_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_uuid WHERE tileid IN (SELECT part_comp1_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_terms WHERE tileid IN (SELECT part_comp1_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM resource_x_resource WHERE tileid IN (SELECT part_comp1_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM tiles WHERE tileid IN (SELECT part_comp1_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_numeric WHERE tileid IN (SELECT part_comp1_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_uuid WHERE tileid IN (SELECT part_comp1_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_terms WHERE tileid IN (SELECT part_comp1_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM resource_x_resource WHERE tileid IN (SELECT part_comp1_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM tiles WHERE tileid IN (SELECT part_comp1_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_numeric WHERE tileid IN (SELECT part_comp2_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_uuid WHERE tileid IN (SELECT part_comp2_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_terms WHERE tileid IN (SELECT part_comp2_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM resource_x_resource WHERE tileid IN (SELECT part_comp2_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM tiles WHERE tileid IN (SELECT part_comp2_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_numeric WHERE tileid IN (SELECT part_comp2_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_uuid WHERE tileid IN (SELECT part_comp2_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_terms WHERE tileid IN (SELECT part_comp2_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM resource_x_resource WHERE tileid IN (SELECT part_comp2_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM tiles WHERE tileid IN (SELECT part_comp2_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_numeric WHERE tileid IN (SELECT part_pig_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_uuid WHERE tileid IN (SELECT part_pig_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_terms WHERE tileid IN (SELECT part_pig_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM resource_x_resource WHERE tileid IN (SELECT part_pig_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM tiles WHERE tileid IN (SELECT part_pig_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_numeric WHERE tileid IN (SELECT part_pig_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_uuid WHERE tileid IN (SELECT part_pig_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_terms WHERE tileid IN (SELECT part_pig_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM resource_x_resource WHERE tileid IN (SELECT part_pig_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM tiles WHERE tileid IN (SELECT part_pig_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_numeric WHERE tileid IN (SELECT mix_state_ratio_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_uuid WHERE tileid IN (SELECT mix_state_ratio_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_terms WHERE tileid IN (SELECT mix_state_ratio_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM resource_x_resource WHERE tileid IN (SELECT mix_state_ratio_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM tiles WHERE tileid IN (SELECT mix_state_ratio_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_numeric WHERE tileid IN (SELECT part_comp3_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_uuid WHERE tileid IN (SELECT part_comp3_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_terms WHERE tileid IN (SELECT part_comp3_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM resource_x_resource WHERE tileid IN (SELECT part_comp3_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM tiles WHERE tileid IN (SELECT part_comp3_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_numeric WHERE tileid IN (SELECT part_comp3_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_uuid WHERE tileid IN (SELECT part_comp3_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM arches_search_terms WHERE tileid IN (SELECT part_comp3_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM resource_x_resource WHERE tileid IN (SELECT part_comp3_dim_tileid FROM staging.etl_rsci_materials_types);
+  DELETE FROM tiles WHERE tileid IN (SELECT part_comp3_dim_tileid FROM staging.etl_rsci_materials_types);
+
+
+"""
+
+RESET_SAFETY = """
+
+DELETE FROM arches_search_numeric WHERE tileid IN (SELECT tileid FROM staging.etl_rsci_group_safety);
+  DELETE FROM arches_search_uuid WHERE tileid IN (SELECT tileid FROM staging.etl_rsci_group_safety);
+  DELETE FROM arches_search_terms WHERE tileid IN (SELECT tileid FROM staging.etl_rsci_group_safety);
+  DELETE FROM resource_x_resource WHERE tileid IN (SELECT tileid FROM staging.etl_rsci_group_safety);
+  DELETE FROM tiles WHERE tileid IN (SELECT tileid FROM staging.etl_rsci_group_safety);
+
+"""

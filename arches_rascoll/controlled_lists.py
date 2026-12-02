@@ -161,6 +161,8 @@ def get_controlled_list_item_by_altlabel(
             li.id = liv_pl.list_item_id
             AND
             liv_pl.valuetype_id = 'prefLabel'
+            AND
+            liv_pl.languageid IN ('en', 'en-US', 'en-us')
         )
         WHERE liv.value = '{alt_label}'
         AND liv.valuetype_id = 'altLabel'
@@ -188,6 +190,8 @@ def get_controlled_list_item_by_altlabel(
             li.id = liv_pl.list_item_id
             AND
             liv_pl.valuetype_id = 'prefLabel'
+            AND
+            liv_pl.languageid IN ('en', 'en-US', 'en-us')
         )
         WHERE liv.value = '{alt_label}'
         AND liv.valuetype_id = 'altLabel'

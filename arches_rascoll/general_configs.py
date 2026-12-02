@@ -676,6 +676,14 @@ SAFETY_CLASSIFICATION_NFPA_LIST_ITEMS = get_controlled_list_objs_by_pref_labels(
 
 ETL_RSCI_GROUP_SAFETY_TRANSACTION_ID = '3160cae5-d786-48b5-8357-00e2b2e80dc4'
 
+
+def make_safety_classification_transaction_id(value):
+    """Make list items list objects from material type pref_label values"""
+    if not value:
+        return None
+    return ETL_RSCI_GROUP_SAFETY_TRANSACTION_ID
+
+
 RSCI_SAFETY_GROUP_MAPPINGS = {
     'model_id': RSCI_UUID,
     'staging_table': 'etl_rsci_group_safety',
@@ -700,9 +708,21 @@ RSCI_SAFETY_GROUP_MAPPINGS = {
             ], 
         },
         {
+            'raw_col': 'group_uuid',
+            'targ_table': 'safety_classification',
+            'stage_field_prefix': 'safe_',
+            'value_transform': make_safety_classification_transaction_id,
+            'targ_field': 'transactionid',
+            'data_type': UUID,
+            'make_tileid': True,
+            'default_values': [
+
+            ],
+        },
+        {
             'raw_col': 'all_safety',
             'targ_table': 'nfpa_safety_classification',
-            'stage_field_prefix': '',
+            'stage_field_prefix': 'all_',
             'value_transform': copy_value,
             'targ_field': 'nfpa_safety_classifcation_type',
             'data_type': JSONB,
@@ -721,7 +741,11 @@ RSCI_SAFETY_GROUP_MAPPINGS = {
                     'inverse_rel_type_id': REL_RSCI_GROUP_REL_INVERSE_SAFETY_TYPE_ID,
                     # 'rel_nodeid': 'bda5f8e0-d376-11ef-a239-0275dc2ded29', # hold for nodeid
                 },
-            ]
+            ],
+            'related_tileid': {
+                'source_tile_field': 'safe_tileid',
+                'targ_tile_field': 'safety_classification',
+            },
         },
     ],
 }
